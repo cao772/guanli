@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#faf8f1">
+<meta name="referrer" content="no-referrer">
+<title>小满 · 项目花园</title>
+<link rel="stylesheet" href="garden.css">
+</head>
+<body>
+<header class="top frame">
+  <button class="brand" data-view="today" aria-label="小满，返回今天">
+    <svg width="37" height="39" viewBox="0 0 42 42" aria-hidden="true">
+      <path d="M19 35Q19 21 29 12M20 30Q17 19 9 17" fill="none" stroke="#46684b" stroke-width="2.5" stroke-linecap="round"/>
+      <path fill="#648a57" d="M21 23Q14 6 37 5Q39 20 21 23"/>
+      <path fill="#9fb578" d="M18 25Q3 25 3 13Q17 12 18 25"/>
+      <circle cx="12" cy="6" r="4" fill="#e6a041"/>
+      <path d="M8 37 Q19 31 32 37" fill="none" stroke="#bc8152" stroke-width="3" stroke-linecap="round"/>
+    </svg>小满
+  </button>
+  <nav aria-label="我的空间">
+    <button data-view="today">今天</button>
+    <button data-view="projects">项目花园</button>
+    <button data-view="ideas">灵感本</button>
+    <button data-view="results">成果架</button>
+  </nav>
+  <button class="about" data-act="about" aria-label="了解演示和保存方式"><span></span>本地演示 <b>?</b></button>
+</header>
+<main class="frame">
+  <noscript>在浏览器启用 JavaScript 即可体验这份离线样稿。</noscript>
+  <div id="warning" role="status" hidden>浏览器没有提供本地存储，关闭后本次改动不会保留。</div>
+  <div id="screen"></div>
+</main>
+<footer class="frame"><span>小满 · 项目花园</span><span>虚构示例　/　未连接外部平台</span></footer>
+<div id="shade" hidden>
+  <article role="dialog" aria-modal="true" aria-labelledby="dialog-title" id="dialog" tabindex="-1"></article>
+</div>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<script src="model.js"></script>
+<script src="garden.js"></script>
+</body>
+</html>

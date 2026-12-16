@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "receipt_id": "demo-delivery-003",
+  "project_id": "demo-herbarium",
+  "action_id": "sort-leaves",
+  "recorded_at": "2026-04-15T16:20:00+08:00",
+  "outcome": "submitted",
+  "summary": "叶片图册已按采集季节排序，缺少日期的叶片放在最后。",
+  "next_step": "翻两页，看看叶片顺序是否合适",
+  "evidence": [
+    {
+      "type": "check",
+      "ref": "demo-sort-check-003",
+      "summary": "跨季节、同一天和日期缺失三组样例均通过。"
+    }
+  ]
+}
