@@ -26,20 +26,25 @@ function check(){
   ok(all('.favorites [data-act=open]').length===4,'unpin');
   click('nav [data-id=settings]');click('[data-act=track]');click('[data-act=erase]');
   click('nav [data-id=stats]');ok(one('main').textContent.includes('已关闭'),'privacy');
-  document.documentElement.dataset.result='passed-'+window.innerWidth;
- }catch(err){document.documentElement.dataset.result='failed-'+err.message}
+  parent.document.documentElement.dataset.result='passed-'+window.innerWidth;
+ }catch(err){parent.document.documentElement.dataset.result='failed-'+err.message}
 }
 for(const size of ['390,844','1280,900']){
  const folder=fs.mkdtempSync(path.join(os.tmpdir(),'isle-'));
  try{
   const file=path.join(folder,'check.html');
-  fs.writeFileSync(file,page.replace('</body>',()=>'<script>('+check.toString()+')();</script></body>'));
+  // Chrome enforces a minimum desktop window width of 500px. Test the page inside
+  // an explicitly sized iframe, then verify its actual innerWidth in the result.
+  const [width,height]=size.split(',');
+  const body=page.replace('</body>',()=>'<script>('+check.toString()+')();</script></body>');
+  const src=body.replaceAll('&','&amp;').replaceAll('"','&quot;');
+  fs.writeFileSync(file,'<!doctype html><meta charset="utf-8"><style>*{border:0;margin:0}</style><iframe width="'+width+'" height="'+height+'" srcdoc="'+src+'"></iframe>');
   const result=spawnSync(process.env.CHROME||'google-chrome',['--headless','--disable-gpu','--no-first-run',
-    '--disable-background-networking','--user-data-dir='+path.join(folder,'profile'),'--window-size='+size,'--dump-dom',pathToFileURL(file).href],
+    '--disable-background-networking','--user-data-dir='+path.join(folder,'profile'),'--window-size=1340,980','--dump-dom',pathToFileURL(file).href],
     {encoding:'utf8',maxBuffer:15000000,timeout:35000});
   if(result.error)throw result.error;
   const status=(result.stdout||'').match(/<html[^>]*data-result="([^"]+)"/)?.[1];
-  if(!status?.startsWith('passed-'))throw Error('Preview '+size+' '+(status||result.stderr.slice(-800)));
+  if(status!=='passed-'+width)throw Error('Preview '+size+' '+(status||result.stderr.slice(-800)));
   console.log('Offline UI '+size+' '+status);
  }finally{fs.rmSync(folder,{recursive:true,force:true})}
 }
