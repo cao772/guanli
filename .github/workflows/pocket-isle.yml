@@ -1,0 +1,32 @@
+name: Pocket Isle Android
+on:
+  push:
+    branches: [feature/pocket-isle]
+    paths:
+      - "pocket-isle/**"
+      - ".github/workflows/pocket-isle.yml"
+permissions:
+  contents: read
+jobs:
+  debug-apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: pocket-isle
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
+        with:
+          distribution: temurin
+          java-version: '17'
+      - run: node --test tests/*.test.cjs
+      - run: bash gradlew --no-daemon :app:assembleDebug
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: pocket-isle-debug
+          path: pocket-isle/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 7
