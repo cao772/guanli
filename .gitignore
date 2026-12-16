@@ -1,0 +1,26 @@
+# 私人资料、连接配置与本地索引
+.env
+.env.*
+!.env.example
+*.local.*
+private/
+data/
+receipts/
+snapshots/
+exports/
+*.db
+*.db-*
+*.sqlite*
+*.log
+*.pem
+*.key
+
+# 开发与测试产物
+node_modules/
+coverage/
+dist/
+build/
+__pycache__/
+.venv/
+.DS_Store
+Thumbs.db
