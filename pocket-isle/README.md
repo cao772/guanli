@@ -8,6 +8,10 @@
 
 下载仓库后，用浏览器打开 [web/index.html](web/index.html)。保留它旁边的脚本、样式和 assets 目录即可离线预览。这里用示例应用模拟打开和统计。安装安卓版后，桌面才会列出手机当前用户下可见、可启动的应用。
 
+也可在 `pocket-isle` 目录运行 `node scripts/pack.cjs`，生成可单独传到手机的 `build/preview/Pocket-Isle.html`。安装 Chrome 后可运行 `node tests/preview.cjs`，在 390 和 1280 像素宽度验证搜索、分组、最近打开、日夜模式及隐私设置。
+
+GitHub Actions 的 `pocket-isle-preview` 产物是单文件预览，`pocket-isle-debug` 是测试版 APK。两者都需要先解压。如果后续要用本地 Codex 持续更新手机，请从第一次安装开始就使用下方的本机构建方式，避免临时调试签名不同导致无法覆盖安装。
+
 ## 交给本地 Codex 安装
 
 > 在 cao772/guanli 的 feature/pocket-isle 分支进入 pocket-isle 目录。保留我现有的工作区，先检查 JDK、Android SDK 和已授权的目标手机，再运行 bash scripts/install.sh。打开栖屿后检查分类、搜索和应用启动。遇到签名冲突就停下，保留已有数据。不要自动卸载应用或更改默认桌面。
